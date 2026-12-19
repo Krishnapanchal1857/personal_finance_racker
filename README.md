@@ -19,18 +19,37 @@ cd client && cp .env.example .env && npm install && npm run dev   # http://local
 | client / server | `npm run lint` | ESLint, zero warnings allowed |
 | client | `npm run build` | Production build |
 | server | `npm start` | Run API without watch mode |
+| server | `npm test` | API integration tests (needs a MongoDB; see below) |
 
 ## Environment variables
 | File | Variable | Description |
 |---|---|---|
 | server/.env | `PORT` | API port (default 5000) |
 | server/.env | `CLIENT_URL` | Comma-separated allowed browser origins (CORS) |
+| server/.env | `MONGODB_URI` | MongoDB Atlas (or local) connection string. **Required** |
+| server/.env | `JWT_SECRET` | 32+ random characters. **Required**. Never commit it |
+| server/.env | `JWT_EXPIRES_IN` | Token lifetime, default `7d` |
+| server tests | `TEST_MONGODB_URI` | Optional. Defaults to `mongodb://127.0.0.1:27555/finance-tracker-test`; tests drop that database |
 | client/.env | `VITE_API_URL` | API base URL including `/api` |
 
-Auth and database variables (`MONGODB_URI`, `JWT_SECRET`) arrive in Phase 2. Never commit `.env` files.
+Never commit `.env` files. Generate a secret with `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`.
 
 ## Structure
 ```
 client/src  components/ pages/ context/ hooks/ services/ utils/ assets/
 server      config/ controllers/ middleware/ models/ routes/ services/ utils/
 ```
+
+## API (so far)
+All responses are JSON `{ success, ... }`; errors are `{ success: false, message, errors? }`. Protected routes need `Authorization: Bearer <token>`.
+
+| Method | Path | Auth | Body | Notes |
+|---|---|---|---|---|
+| POST | `/api/auth/register` | – | `name, email, password` | 201 + `token, user`. 409 if email exists |
+| POST | `/api/auth/login` | – | `email, password` | 200 + `token, user`. Generic 401 on failure |
+| GET | `/api/auth/me` | yes | – | Current user |
+| PUT | `/api/auth/me` | yes | any of `name, email, currency` | `currency`: INR, USD, EUR, GBP |
+| PUT | `/api/auth/password` | yes | `currentPassword, newPassword` | Returns a new token; older tokens stop working |
+| GET | `/api/health` | – | – | Liveness check |
+
+Password rules: 8–72 characters with at least one letter and one number. Register, login and password routes are rate limited.
