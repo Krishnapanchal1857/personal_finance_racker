@@ -1,5 +1,8 @@
 import { z } from 'zod';
 import { CURRENCIES } from '../models/User.js';
+import { ALL_CATEGORIES, CATEGORIES_BY_TYPE, TRANSACTION_TYPES } from './categories.js';
+import { MAX_AMOUNT_PAISE } from '../models/Transaction.js';
+
 
 const email = z.string({ error: 'Email is required.' }).trim().toLowerCase().pipe(z.email('Enter a valid email address.'));
 const name = z.string({ error: 'Name is required.' }).trim().min(2, 'Name must be at least 2 characters.').max(60, 'Name is too long.');
@@ -22,3 +25,58 @@ export const updateProfileSchema = z
 export const changePasswordSchema = z
   .object({ currentPassword: z.string({ error: 'Current password is required.' }).min(1, 'Current password is required.'), newPassword: password })
   .strict();
+
+// ---- Transactions ----
+
+const dayString = z
+  .string({ error: 'Date is required.' })
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Enter a valid date (YYYY-MM-DD).')
+  // JS silently rolls 2026-02-31 over to March, so require a round-trip match.
+  .refine((s) => {
+    const d = new Date(`${s}T00:00:00.000Z`);
+    return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(s);
+  }, 'Enter a valid date.')
+  .transform((s) => new Date(`${s}T00:00:00.000Z`));
+
+const withinRange = (d) => {
+  const max = new Date();
+  max.setUTCFullYear(max.getUTCFullYear() + 1);
+  return d >= new Date('2000-01-01T00:00:00.000Z') && d <= max;
+};
+
+const transactionFields = {
+  title: z.string({ error: 'Title is required.' }).trim().min(1, 'Title is required.').max(100, 'Title must be at most 100 characters.'),
+  // Integer paise. The client converts rupees to paise.
+  amount: z
+    .number({ error: 'Amount must be a number.' })
+    .int('Amount must be a whole number of paise.')
+    .positive('Amount must be greater than zero.')
+    .max(MAX_AMOUNT_PAISE, 'Amount is too large.'),
+  type: z.enum(TRANSACTION_TYPES, { error: 'Type must be income or expense.' }),
+  category: z.string({ error: 'Category is required.' }),
+  date: dayString.refine(withinRange, 'Date is out of the allowed range.'),
+  description: z.string().trim().max(500, 'Notes must be at most 500 characters.').optional().default(''),
+};
+
+const categoryMatchesType = (v, ctx) => {
+  if (!CATEGORIES_BY_TYPE[v.type]?.includes(v.category)) {
+    ctx.addIssue({ code: 'custom', path: ['category'], message: 'Choose a category that matches the transaction type.' });
+  }
+};
+
+// PUT replaces the whole transaction, so create and update share one schema.
+export const transactionSchema = z.object(transactionFields).strict().superRefine(categoryMatchesType);
+
+export const transactionQuerySchema = z
+  .object({
+    type: z.enum(TRANSACTION_TYPES).optional(),
+    category: z.enum(ALL_CATEGORIES).optional(),
+    from: dayString.optional(),
+    to: dayString.optional(),
+    search: z.string().trim().max(100).optional(),
+    sort: z.enum(['newest', 'oldest']).default('newest'),
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(10),
+  })
+  .strict()
+  .refine((q) => !q.from || !q.to || q.from <= q.to, { message: '"From" date must not be after "to" date.', path: ['from'] });
