@@ -8,6 +8,9 @@ import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
+// Render/Railway sit behind a proxy; needed so rate limiting sees real client IPs.
+if (isProduction) app.set('trust proxy', 1);
+
 app.use(helmet());
 app.use(
   cors({
