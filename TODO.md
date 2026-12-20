@@ -35,12 +35,21 @@ Legend: [x] done · [ ] pending. Every item is lint-clean, runnable and committe
 - [x] 11 transaction API tests (20 total) + 29-step browser end-to-end run, all passing
 
 ## Phase 4 – Dashboard and financial summaries
+- [x] `GET /api/analytics/summary`: totals, this/last month, month-over-month % (null when no history), savings rate, top expense category; one user-scoped aggregation
+- [x] Four summary cards (Total balance, income, expenses, Savings = income − expenses) with change badges
+- [x] Financial overview: monthly income/expenses/net, income-vs-expenses comparison, spending trend text
+- [x] Recent transactions (latest 5) with delete + confirmation and "View all"
+- [x] Figures refresh after add/delete; skeleton, error + retry and empty states; mobile and dark mode checked
+- [x] 6 more API tests (26 total), 18-step dashboard browser run; earlier suites re-run, all passing
+
 ## Phase 5 – Charts and analytics
 ## Phase 6 – Budget management
 ## Phase 7 – Responsive polish and UX (error boundaries, skeletons, empty states)
 ## Phase 8 – Testing, security review, deployment, README screenshots
 
 ## Known notes
+- Balance and Savings use the same formula (income − expenses), as specified, so their all-time values are equal. The cards differ in context: balance compares with end of last month, savings shows savings rate and this month vs last.
+- "Spending trend" on the dashboard is a month-over-month comparison; the interactive charts arrive in Phase 5.
 - JWT is kept in `localStorage` for persistent sessions (simple, but readable by any XSS). A httpOnly-cookie session would be stronger; switching is an architectural change, so it needs your approval.
 - Amounts are displayed in the currency chosen in Settings, but changing currency only changes the symbol/format, it does not convert stored values.
 - Transaction dates are calendar days stored at UTC midnight and shown in UTC, so they never shift with the viewer's timezone.
