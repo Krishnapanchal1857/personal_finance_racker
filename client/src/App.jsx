@@ -3,6 +3,7 @@ import AppLayout from './components/layout/AppLayout';
 import Dashboard from './pages/Dashboard';
 import Transactions from './pages/Transactions';
 import AddTransaction from './pages/AddTransaction';
+import EditTransaction from './pages/EditTransaction';
 import Budgets from './pages/Budgets';
 import Analytics from './pages/Analytics';
 import Settings from './pages/Settings';
@@ -24,6 +25,7 @@ export default function App() {
           <Route index element={<Dashboard />} />
           <Route path="transactions" element={<Transactions />} />
           <Route path="transactions/new" element={<AddTransaction />} />
+          <Route path="transactions/:id/edit" element={<EditTransaction />} />
           <Route path="budgets" element={<Budgets />} />
           <Route path="analytics" element={<Analytics />} />
           <Route path="settings" element={<Settings />} />

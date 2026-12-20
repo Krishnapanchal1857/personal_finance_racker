@@ -50,6 +50,13 @@ All responses are JSON `{ success, ... }`; errors are `{ success: false, message
 | GET | `/api/auth/me` | yes | – | Current user |
 | PUT | `/api/auth/me` | yes | any of `name, email, currency` | `currency`: INR, USD, EUR, GBP |
 | PUT | `/api/auth/password` | yes | `currentPassword, newPassword` | Returns a new token; older tokens stop working |
+| POST | `/api/transactions` | yes | `title, amount, type, category, date, description?` | `amount` is integer **paise**; `date` is `YYYY-MM-DD` |
+| GET | `/api/transactions` | yes | query: `type, category, from, to, search, sort (newest/oldest), page, limit (≤100)` | Returns `items` + `pagination` |
+| GET | `/api/transactions/:id` | yes | – | 404 if missing or not yours |
+| PUT | `/api/transactions/:id` | yes | same as POST (full replace) | 404 if missing or not yours |
+| DELETE | `/api/transactions/:id` | yes | – | 404 if missing or not yours |
 | GET | `/api/health` | – | – | Liveness check |
+
+Categories — income: Salary, Freelancing, Business, Investments, Gifts, Other Income. Expense: Food, Shopping, Transportation, Rent, Education, Entertainment, Healthcare, Bills, Travel, Other Expenses. A transaction's category must belong to its type.
 
 Password rules: 8–72 characters with at least one letter and one number. Register, login and password routes are rate limited.

@@ -25,9 +25,14 @@ Legend: [x] done · [ ] pending. Every item is lint-clean, runnable and committe
 - [x] 9 API integration tests (real MongoDB) + 19-step browser end-to-end run, all passing
 
 ## Phase 3 – Transaction CRUD
-- [ ] Transaction model (integer paise, indexes, user scoping) and API
-- [ ] Add / edit / delete with confirmation dialog
-- [ ] History page: search, filters, sort, pagination
+- [x] Transaction model (integer paise, user-scoped indexes) and `/api/transactions` CRUD
+- [x] Server validation: type/category must match, real calendar dates, no unknown fields, `userId` only from the token
+- [x] Every query scoped to the signed-in user; other users get 404 on read, update and delete
+- [x] List API: filter by type, category, date range; title search (regex-escaped); sort; pagination
+- [x] Add / edit form with inline validation, type switch resets category, 2-decimal rupee parsing without floats
+- [x] History page: search, filters, sort, pagination, skeleton, error + empty states, responsive rows
+- [x] Delete with accessible confirmation dialog (focus, Escape); success toasts
+- [x] 11 transaction API tests (20 total) + 29-step browser end-to-end run, all passing
 
 ## Phase 4 – Dashboard and financial summaries
 ## Phase 5 – Charts and analytics
@@ -37,6 +42,7 @@ Legend: [x] done · [ ] pending. Every item is lint-clean, runnable and committe
 
 ## Known notes
 - JWT is kept in `localStorage` for persistent sessions (simple, but readable by any XSS). A httpOnly-cookie session would be stronger; switching is an architectural change, so it needs your approval.
-- The selected currency is saved to the account in Phase 2 but amounts are displayed with it from Phase 3 onwards.
+- Amounts are displayed in the currency chosen in Settings, but changing currency only changes the symbol/format, it does not convert stored values.
+- Transaction dates are calendar days stored at UTC midnight and shown in UTC, so they never shift with the viewer's timezone.
 - Project is plain JavaScript (JSX), so there is no TypeScript type-check step; ESLint (incl. `react/prop-types`) plus the production build are the checks.
 - Google Fonts (Manrope) loads from the network; falls back to system sans if offline.
