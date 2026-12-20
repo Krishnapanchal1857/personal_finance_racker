@@ -85,3 +85,25 @@ export const transactionQuerySchema = z
 export const summaryQuerySchema = z
   .object({ month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Month must be in YYYY-MM format.').optional() })
   .strict();
+
+const MAX_RANGE_DAYS = 1100;
+const dateRange = (q) => !q.from || !q.to || q.from <= q.to;
+const rangeLimit = (q) => !q.from || !q.to || (q.to - q.from) / 86400000 <= MAX_RANGE_DAYS;
+
+export const categoryExpensesQuerySchema = z
+  .object({ from: dayString.optional(), to: dayString.optional() })
+  .strict()
+  .refine(dateRange, { message: '"From" date must not be after "to" date.', path: ['from'] });
+
+export const monthlyTrendsQuerySchema = z
+  .object({
+    months: z.coerce.number().int().min(1).max(24).default(6),
+    month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Month must be in YYYY-MM format.').optional(),
+  })
+  .strict();
+
+export const balanceTrendsQuerySchema = z
+  .object({ from: dayString.optional(), to: dayString.optional() })
+  .strict()
+  .refine(dateRange, { message: '"From" date must not be after "to" date.', path: ['from'] })
+  .refine(rangeLimit, { message: `Date range cannot exceed ${MAX_RANGE_DAYS} days.`, path: ['to'] });
