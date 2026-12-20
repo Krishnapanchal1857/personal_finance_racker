@@ -39,3 +39,6 @@ export const todayInputValue = () => {
   const pad = (n) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 };
+
+export const formatCompactCurrency = (paise, currency = DEFAULT_CURRENCY, locale = DEFAULT_LOCALE) =>
+  new Intl.NumberFormat(locale, { style: 'currency', currency, notation: 'compact', maximumFractionDigits: 1 }).format(paiseToRupees(paise));

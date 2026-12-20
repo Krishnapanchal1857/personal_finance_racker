@@ -43,13 +43,21 @@ Legend: [x] done · [ ] pending. Every item is lint-clean, runnable and committe
 - [x] 6 more API tests (26 total), 18-step dashboard browser run; earlier suites re-run, all passing
 
 ## Phase 5 – Charts and analytics
+- [x] `GET /api/analytics/category-expenses`, `/monthly-trends`, `/balance-trends` (user-scoped, validated, zero-filled)
+- [x] Donut chart: spending by category, slice %, category colours, tooltip, legend with amounts, period switcher (this month / last month / last 3 months / all time)
+- [x] Bar chart: income vs expenses for the last six months; accessible data table
+- [x] Area/line chart: running balance (daily) that starts from the true opening balance
+- [x] Loading, error + retry and empty states per chart; dark mode and mobile checked
+- [x] 14 more API tests (40 total), 25-step chart browser run; earlier suites re-run, all passing
+
 ## Phase 6 – Budget management
 ## Phase 7 – Responsive polish and UX (error boundaries, skeletons, empty states)
 ## Phase 8 – Testing, security review, deployment, README screenshots
 
 ## Known notes
 - Balance and Savings use the same formula (income − expenses), as specified, so their all-time values are equal. The cards differ in context: balance compares with end of last month, savings shows savings rate and this month vs last.
-- "Spending trend" on the dashboard is a month-over-month comparison; the interactive charts arrive in Phase 5.
+- "Spending trend" on the dashboard is a month-over-month comparison; the interactive trend charts live on the Analytics page.
+- The pie chart has its draw-in animation disabled: Recharts skipped the slice labels when the data changed while animating.
 - JWT is kept in `localStorage` for persistent sessions (simple, but readable by any XSS). A httpOnly-cookie session would be stronger; switching is an architectural change, so it needs your approval.
 - Amounts are displayed in the currency chosen in Settings, but changing currency only changes the symbol/format, it does not convert stored values.
 - Transaction dates are calendar days stored at UTC midnight and shown in UTC, so they never shift with the viewer's timezone.

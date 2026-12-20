@@ -56,6 +56,9 @@ All responses are JSON `{ success, ... }`; errors are `{ success: false, message
 | PUT | `/api/transactions/:id` | yes | same as POST (full replace) | 404 if missing or not yours |
 | DELETE | `/api/transactions/:id` | yes | – | 404 if missing or not yours |
 | GET | `/api/analytics/summary` | yes | query: `month` (YYYY-MM, default current) | Totals, month vs previous month, `% changes` (null = not enough history), `savingsRate`, `topExpenseCategory`. Amounts in paise |
+| GET | `/api/analytics/category-expenses` | yes | query: `from, to` (YYYY-MM-DD, inclusive, optional) | `total` and `categories[]` with `amount`, `count`, `percentage`, largest first |
+| GET | `/api/analytics/monthly-trends` | yes | query: `months` (1–24, default 6), `month` (end month, default current) | `months[]` oldest first with `income, expense, net`; empty months are zero |
+| GET | `/api/analytics/balance-trends` | yes | query: `from, to` (default: last six months to today, max 1100 days) | Daily `points[]` of running `balance`, plus `openingBalance`, `closingBalance`, `hasData` |
 | GET | `/api/health` | – | – | Liveness check |
 
 Categories — income: Salary, Freelancing, Business, Investments, Gifts, Other Income. Expense: Food, Shopping, Transportation, Rent, Education, Entertainment, Healthcare, Bills, Travel, Other Expenses. A transaction's category must belong to its type.
