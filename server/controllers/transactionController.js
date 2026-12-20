@@ -1,9 +1,11 @@
 import asyncHandler from '../utils/asyncHandler.js';
 import * as service from '../services/transactionService.js';
+import { getAlertsForTransaction } from '../services/budgetService.js';
 
 export const create = asyncHandler(async (req, res) => {
   const transaction = await service.createTransaction(req.user._id, req.body);
-  res.status(201).json({ success: true, transaction });
+  const budgetAlerts = await getAlertsForTransaction(req.user._id, transaction);
+  res.status(201).json({ success: true, transaction, budgetAlerts });
 });
 
 export const list = asyncHandler(async (req, res) => {
@@ -17,7 +19,8 @@ export const getOne = asyncHandler(async (req, res) => {
 
 export const update = asyncHandler(async (req, res) => {
   const transaction = await service.updateTransaction(req.user._id, req.params.id, req.body);
-  res.json({ success: true, transaction });
+  const budgetAlerts = await getAlertsForTransaction(req.user._id, transaction);
+  res.json({ success: true, transaction, budgetAlerts });
 });
 
 export const remove = asyncHandler(async (req, res) => {

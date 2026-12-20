@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { CURRENCIES } from '../models/User.js';
 import { ALL_CATEGORIES, CATEGORIES_BY_TYPE, TRANSACTION_TYPES } from './categories.js';
 import { MAX_AMOUNT_PAISE } from '../models/Transaction.js';
+import { BUDGET_CATEGORIES, MAX_BUDGET_PAISE } from '../models/Budget.js';
 
 
 const email = z.string({ error: 'Email is required.' }).trim().toLowerCase().pipe(z.email('Enter a valid email address.'));
@@ -107,3 +108,27 @@ export const balanceTrendsQuerySchema = z
   .strict()
   .refine(dateRange, { message: '"From" date must not be after "to" date.', path: ['from'] })
   .refine(rangeLimit, { message: `Date range cannot exceed ${MAX_RANGE_DAYS} days.`, path: ['to'] });
+
+// ---- Budgets ----
+
+const monthNumber = z.number({ error: 'Month is required.' }).int().min(1, 'Month must be 1–12.').max(12, 'Month must be 1–12.');
+const yearNumber = z.number({ error: 'Year is required.' }).int().min(2000, 'Year is out of range.').max(2100, 'Year is out of range.');
+
+// PUT replaces the whole budget, so create and update share one schema.
+export const budgetSchema = z
+  .object({
+    category: z.enum(BUDGET_CATEGORIES, { error: 'Choose "Overall" or an expense category.' }),
+    amount: z
+      .number({ error: 'Budget amount must be a number.' })
+      .int('Budget must be a whole number of paise.')
+      .positive('Budget must be greater than zero.')
+      .max(MAX_BUDGET_PAISE, 'Budget is too large.'),
+    month: monthNumber,
+    year: yearNumber,
+  })
+  .strict();
+
+export const budgetQuerySchema = z
+  .object({ month: z.coerce.number().int().min(1).max(12).optional(), year: z.coerce.number().int().min(2000).max(2100).optional() })
+  .strict()
+  .refine((q) => (q.month === undefined) === (q.year === undefined), { message: 'Provide both month and year, or neither.', path: ['month'] });
