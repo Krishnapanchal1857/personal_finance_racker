@@ -51,6 +51,14 @@ Legend: [x] done · [ ] pending. Every item is lint-clean, runnable and committe
 - [x] 14 more API tests (40 total), 25-step chart browser run; earlier suites re-run, all passing
 
 ## Phase 6 – Budget management
+- [x] Budget model (unique per user + category + month + year, integer paise); `Overall` plus the ten expense categories
+- [x] `POST/GET/PUT/DELETE /api/budgets`: validation, 409 on duplicates, 404 for other users' budgets
+- [x] Spent / remaining / usage % / status derived from transactions on every read, so add, edit and delete are always reflected
+- [x] Status: on track < 80%, approaching limit 80–100%, over budget > 100%
+- [x] `budgetAlerts` returned on transaction create/update; "approaching" and "budget exceeded" toasts in the UI
+- [x] Budgets page: month navigator, overall + category cards with progress bars, create/edit dialog, delete confirmation, over-limit banner, empty/error/loading states
+- [x] 11 more API tests (51 total), 28-step browser run; earlier suites re-run, all passing
+
 ## Phase 7 – Responsive polish and UX (error boundaries, skeletons, empty states)
 ## Phase 8 – Testing, security review, deployment, README screenshots
 

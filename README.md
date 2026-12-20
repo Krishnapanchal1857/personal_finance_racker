@@ -59,7 +59,13 @@ All responses are JSON `{ success, ... }`; errors are `{ success: false, message
 | GET | `/api/analytics/category-expenses` | yes | query: `from, to` (YYYY-MM-DD, inclusive, optional) | `total` and `categories[]` with `amount`, `count`, `percentage`, largest first |
 | GET | `/api/analytics/monthly-trends` | yes | query: `months` (1–24, default 6), `month` (end month, default current) | `months[]` oldest first with `income, expense, net`; empty months are zero |
 | GET | `/api/analytics/balance-trends` | yes | query: `from, to` (default: last six months to today, max 1100 days) | Daily `points[]` of running `balance`, plus `openingBalance`, `closingBalance`, `hasData` |
+| POST | `/api/budgets` | yes | `category` (`Overall` or an expense category), `amount` (paise), `month` (1–12), `year` | 201 + budget with stats. 409 if that category/month already has a budget |
+| GET | `/api/budgets` | yes | query: `month`, `year` (both or neither; default current) | `budgets[]` with `spent, remaining, percentage, status` (`ok`/`warning`/`exceeded`) plus `totalSpent` |
+| PUT | `/api/budgets/:id` | yes | same as POST (full replace) | 404 if missing or not yours |
+| DELETE | `/api/budgets/:id` | yes | – | 404 if missing or not yours |
 | GET | `/api/health` | – | – | Liveness check |
+
+`POST`/`PUT /api/transactions` also return `budgetAlerts[]` (budgets at 80%+ for the transaction's month) so the client can show notifications.
 
 Categories — income: Salary, Freelancing, Business, Investments, Gifts, Other Income. Expense: Food, Shopping, Transportation, Rent, Education, Entertainment, Healthcare, Bills, Travel, Other Expenses. A transaction's category must belong to its type.
 

@@ -9,10 +9,13 @@ import Card from '../components/ui/Card';
 import TransactionForm from '../components/transactions/TransactionForm';
 import { getTransaction, updateTransaction } from '../services/transactionService';
 import { getErrorMessage } from '../services/api';
+import { notifyBudgetAlerts } from '../utils/budgetAlerts';
+import { useAuth } from '../context/AuthContext';
 
 export default function EditTransaction() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [state, setState] = useState({ status: 'loading', transaction: null, message: '' });
 
   useEffect(() => {
@@ -28,8 +31,9 @@ export default function EditTransaction() {
   }, [id]);
 
   const onSubmit = async (payload) => {
-    await updateTransaction(id, payload);
+    const { budgetAlerts } = await updateTransaction(id, payload);
     toast.success('Transaction updated.');
+    notifyBudgetAlerts(budgetAlerts, user.currency);
     navigate('/transactions');
   };
 
