@@ -80,3 +80,8 @@ export const transactionQuerySchema = z
   })
   .strict()
   .refine((q) => !q.from || !q.to || q.from <= q.to, { message: '"From" date must not be after "to" date.', path: ['from'] });
+
+// ---- Analytics ----
+export const summaryQuerySchema = z
+  .object({ month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Month must be in YYYY-MM format.').optional() })
+  .strict();
