@@ -59,10 +59,21 @@ Legend: [x] done · [ ] pending. Every item is lint-clean, runnable and committe
 - [x] Budgets page: month navigator, overall + category cards with progress bars, create/edit dialog, delete confirmation, over-limit banner, empty/error/loading states
 - [x] 11 more API tests (51 total), 28-step browser run; earlier suites re-run, all passing
 
-## Phase 7 – Responsive polish and UX (error boundaries, skeletons, empty states)
+## Phase 7 – Responsive polish and UX
+- [x] Accessibility: axe-core audit of every page (light/dark, desktop/mobile) went from 30+ contrast failures to 0 violations; AA-safe colour tokens, skip link, focus moved to content on navigation, per-page titles, inert closed drawer, heading order, landmarks
+- [x] Error boundaries (app-wide and per route, auto-reset on navigation) with a friendly fallback
+- [x] One deduplicated network-error toast, "session expired" notice and redirect, `notifyError` helper
+- [x] Responsive sweep: 7 viewport sizes x 7 pages (49 combinations) with extreme data; fixed overflow on Budgets/Analytics at 360px, card-style rows up to xl, 4-up filters on tablets
+- [x] PWA basics: web manifest, 192/512 and maskable icons, apple-touch-icon (no service worker, so not available offline)
+- [x] Client unit tests (Vitest): money parsing/formatting, validators, ErrorBoundary (29 tests)
+- [x] Browser runs: error handling 17 steps (offline, expired session, render crash); all earlier suites re-run and passing
+
 ## Phase 8 – Testing, security review, deployment, README screenshots
 
 ## Known notes
+- Primary buttons use navy text on emerald: white on #10B981 is only 2.5:1 contrast (fails WCAG AA). Text colours for income/expense/links use darker `-fg` tokens; chart colours keep the brand palette.
+- The app is installable-ready (manifest + icons) but has no service worker, so there is no offline mode.
+- Auth endpoints are rate limited to 20 requests / 15 min per IP, which automated browser test runs can hit; restart the dev API to reset the in-memory counter.
 - Balance and Savings use the same formula (income − expenses), as specified, so their all-time values are equal. The cards differ in context: balance compares with end of last month, savings shows savings rate and this month vs last.
 - "Spending trend" on the dashboard is a month-over-month comparison; the interactive trend charts live on the Analytics page.
 - The pie chart has its draw-in animation disabled: Recharts skipped the slice labels when the data changed while animating.

@@ -17,6 +17,7 @@ cd client && cp .env.example .env && npm install && npm run dev   # http://local
 | Where | Command | Purpose |
 |---|---|---|
 | client / server | `npm run lint` | ESLint, zero warnings allowed |
+| client | `npm test` | Vitest unit tests (formatting, validators, error boundary) |
 | client | `npm run build` | Production build |
 | server | `npm start` | Run API without watch mode |
 | server | `npm test` | API integration tests (needs a MongoDB; see below) |
