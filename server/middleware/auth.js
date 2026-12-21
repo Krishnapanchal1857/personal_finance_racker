@@ -16,6 +16,12 @@ export const protect = asyncHandler(async (req, res, next) => {
     throw new ApiError(401, 'Your session has expired. Please sign in again.');
   }
 
+  // The subject must be a plain 24-char hex id. Anything else (e.g. an operator object like {"$ne": null}) is rejected
+  // before it can reach a query.
+  if (typeof payload.sub !== 'string' || !/^[0-9a-f]{24}$/i.test(payload.sub)) {
+    throw new ApiError(401, 'Your session is no longer valid. Please sign in again.');
+  }
+
   const user = await User.findById(payload.sub).select('+passwordChangedAt');
   if (!user) throw new ApiError(401, 'Your session is no longer valid. Please sign in again.');
   if (user.passwordChangedAt && Math.floor(user.passwordChangedAt.getTime() / 1000) > payload.iat) {
