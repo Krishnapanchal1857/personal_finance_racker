@@ -38,7 +38,7 @@ export default function Register() {
     } catch (error) {
       const message = getErrorMessage(error);
       setErrors(error.response?.status === 409 ? { email: message } : { form: message });
-      toast.error(message);
+      if (!error.notified) toast.error(message);
       setSubmitting(false);
     }
   };

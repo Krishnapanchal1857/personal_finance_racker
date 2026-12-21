@@ -5,6 +5,7 @@ import Sidebar from './Sidebar';
 import Brand from './Brand';
 import ThemeToggle from './ThemeToggle';
 import MobileBottomNav from './MobileBottomNav';
+import ErrorBoundary from '../ErrorBoundary';
 import usePageTitle from '../../hooks/usePageTitle';
 import { NAV_ITEMS } from '../../utils/navigation';
 
@@ -75,7 +76,9 @@ export default function AppLayout() {
         </header>
 
         <main id="main" ref={mainRef} tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6 outline-none sm:px-6 lg:pb-10">
-          <Outlet />
+          <ErrorBoundary resetKey={pathname}>
+            <Outlet />
+          </ErrorBoundary>
         </main>
       </div>
 

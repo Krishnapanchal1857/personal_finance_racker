@@ -10,6 +10,7 @@ import Button from '../components/ui/Button';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { changePasswordRequest, updateProfileRequest } from '../services/authService';
+import { notifyError } from '../utils/notify';
 import { getErrorMessage } from '../services/api';
 import { collectErrors, validateEmail, validateName, validatePassword } from '../utils/validators';
 
@@ -68,7 +69,7 @@ function ProfileForm() {
     } catch (error) {
       const message = getErrorMessage(error);
       if (error.response?.status === 409) setErrors({ email: message });
-      toast.error(message);
+      notifyError(error);
     } finally {
       setSaving(false);
     }
@@ -98,7 +99,7 @@ function PreferencesForm() {
       setUser(data.user);
       toast.success('Currency preference saved.');
     } catch (error) {
-      toast.error(getErrorMessage(error));
+      notifyError(error);
     } finally {
       setSaving(false);
     }
@@ -176,7 +177,7 @@ function PasswordForm() {
     } catch (error) {
       const message = getErrorMessage(error);
       if (error.response?.status === 400) setErrors({ currentPassword: message });
-      toast.error(message);
+      notifyError(error);
     } finally {
       setSaving(false);
     }

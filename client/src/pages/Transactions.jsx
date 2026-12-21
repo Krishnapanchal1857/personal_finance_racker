@@ -14,6 +14,7 @@ import TransactionList from '../components/transactions/TransactionList';
 import useDebounce from '../hooks/useDebounce';
 import { useAuth } from '../context/AuthContext';
 import { deleteTransaction, listTransactions } from '../services/transactionService';
+import { notifyError } from '../utils/notify';
 import { getErrorMessage } from '../services/api';
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../utils/categories';
 
@@ -87,7 +88,7 @@ export default function Transactions() {
       setToDelete(null);
       setReload((n) => n + 1);
     } catch (error) {
-      toast.error(getErrorMessage(error));
+      notifyError(error);
     } finally {
       setDeleting(false);
     }

@@ -12,7 +12,7 @@ import BudgetFormDialog from '../components/budgets/BudgetFormDialog';
 import useFetch from '../hooks/useFetch';
 import { useAuth } from '../context/AuthContext';
 import { createBudget, deleteBudget, getBudgets, updateBudget } from '../services/budgetService';
-import { getErrorMessage } from '../services/api';
+import { notifyError } from '../utils/notify';
 import { formatCurrency, formatDate } from '../utils/format';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -54,7 +54,7 @@ export default function Budgets() {
       setToDelete(null);
       retry();
     } catch (error) {
-      toast.error(getErrorMessage(error));
+      notifyError(error);
     } finally {
       setDeleting(false);
     }

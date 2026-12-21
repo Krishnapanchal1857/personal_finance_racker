@@ -34,7 +34,7 @@ export default function Login() {
     } catch (error) {
       const message = getErrorMessage(error);
       setErrors({ form: message });
-      toast.error(error.response?.status === 401 ? 'Invalid credentials.' : message);
+      if (!error.notified) toast.error(error.response?.status === 401 ? 'Invalid credentials.' : message);
       setSubmitting(false);
     }
   };

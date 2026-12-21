@@ -14,6 +14,7 @@ import RecentTransactions from '../components/dashboard/RecentTransactions';
 import { useAuth } from '../context/AuthContext';
 import { getSummary } from '../services/analyticsService';
 import { deleteTransaction, listTransactions } from '../services/transactionService';
+import { notifyError } from '../utils/notify';
 import { getErrorMessage } from '../services/api';
 import { formatCurrency, todayInputValue } from '../utils/format';
 
@@ -68,7 +69,7 @@ export default function Dashboard() {
       setToDelete(null);
       setReload((n) => n + 1); // refetch so every figure reflects the deletion
     } catch (error) {
-      toast.error(getErrorMessage(error));
+      notifyError(error);
     } finally {
       setDeleting(false);
     }
