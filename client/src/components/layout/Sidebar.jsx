@@ -8,7 +8,7 @@ import { NAV_ITEMS } from '../../utils/navigation';
 
 const linkClass = ({ isActive }) =>
   `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
-    isActive ? 'bg-brand text-white shadow-card' : 'text-slate-300 hover:bg-white/5 hover:text-white'
+    isActive ? 'bg-brand text-navy shadow-card' : 'text-slate-300 hover:bg-white/5 hover:text-white'
   }`;
 
 // The sidebar is always navy (brand surface) in both light and dark themes.

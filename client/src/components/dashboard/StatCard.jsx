@@ -3,9 +3,9 @@ import Card from '../ui/Card';
 
 export default function StatCard({ title, value, icon: Icon, tone = 'brand', children }) {
   const tones = {
-    brand: 'bg-brand-soft text-brand-dark dark:text-brand',
-    income: 'bg-income/10 text-income',
-    expense: 'bg-expense/10 text-expense',
+    brand: 'bg-brand-soft text-brand-fg',
+    income: 'bg-income/10 text-income-fg',
+    expense: 'bg-expense/10 text-expense-fg',
     navy: 'bg-navy text-white dark:bg-raised',
   };
   return (

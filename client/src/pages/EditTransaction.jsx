@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { SearchX } from 'lucide-react';
+import ButtonLink from '../components/ui/ButtonLink';
 import PageHeader from '../components/ui/PageHeader';
 import EmptyState from '../components/ui/EmptyState';
 import Skeleton from '../components/ui/Skeleton';
@@ -37,7 +38,7 @@ export default function EditTransaction() {
     navigate('/transactions');
   };
 
-  const back = <Link to="/transactions" className="rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">Back to transactions</Link>;
+  const back = <ButtonLink to="/transactions">Back to transactions</ButtonLink>;
 
   return (
     <>

@@ -24,7 +24,7 @@ const Field = forwardRef(function Field({ label, error, hint, className = '', ch
         />
       )}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 text-xs font-medium text-expense">
+        <p id={`${id}-error`} role="alert" className="mt-1.5 text-xs font-medium text-expense-fg">
           {error}
         </p>
       ) : (

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { ChevronLeft, ChevronRight, Plus, ReceiptText, RotateCcw, SearchX, TriangleAlert } from 'lucide-react';
+import ButtonLink from '../components/ui/ButtonLink';
 import PageHeader from '../components/ui/PageHeader';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
@@ -106,7 +106,7 @@ export default function Transactions() {
       <PageHeader
         title="Transactions"
         subtitle="Search, filter and manage every transaction."
-        actions={<Link to="/transactions/new" className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark"><Plus size={17} aria-hidden="true" /> Add transaction</Link>}
+        actions={<ButtonLink to="/transactions/new"><Plus size={17} aria-hidden="true" /> Add transaction</ButtonLink>}
       />
 
       <Card className="mb-5 p-4">
@@ -137,7 +137,7 @@ export default function Transactions() {
 
       {noData && (
         <EmptyState icon={ReceiptText} title="No transactions yet" description="Add your first income or expense and it will show up here."
-          action={<Link to="/transactions/new" className="rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">Add transaction</Link>} />
+          action={<ButtonLink to="/transactions/new">Add transaction</ButtonLink>} />
       )}
       {noResults && (
         <EmptyState icon={SearchX} title="No matching transactions" description="Try a different search or loosen your filters." action={<Button variant="secondary" onClick={clearFilters}>Clear filters</Button>} />

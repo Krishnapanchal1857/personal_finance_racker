@@ -18,7 +18,7 @@ export default function MobileBottomNav({ onOpenMenu }) {
           to={to}
           end={end}
           className={({ isActive }) =>
-            `flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold ${isActive ? 'text-brand-dark dark:text-brand' : 'text-muted'}`
+            `flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold ${isActive ? 'text-brand-fg' : 'text-muted'}`
           }
         >
           <Icon size={20} aria-hidden="true" />

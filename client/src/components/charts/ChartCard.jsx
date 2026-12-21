@@ -11,7 +11,7 @@ export default function ChartCard({ title, subtitle, controls, status, refreshin
   } else if (status === 'error') {
     body = (
       <div className="flex h-64 flex-col items-center justify-center text-center">
-        <TriangleAlert size={22} className="mb-2 text-expense" aria-hidden="true" />
+        <TriangleAlert size={22} className="mb-2 text-expense-fg" aria-hidden="true" />
         <p className="text-sm font-semibold">Couldn&apos;t load this chart</p>
         <p className="mt-1 max-w-xs text-xs text-muted">{message}</p>
         <Button variant="secondary" className="mt-4" onClick={onRetry}>Try again</Button>
@@ -20,7 +20,7 @@ export default function ChartCard({ title, subtitle, controls, status, refreshin
   } else if (empty) {
     body = (
       <div className="flex h-64 flex-col items-center justify-center text-center">
-        <span className="mb-3 grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand-dark dark:text-brand"><BarChart3 size={20} aria-hidden="true" /></span>
+        <span className="mb-3 grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand-fg"><BarChart3 size={20} aria-hidden="true" /></span>
         <p className="text-sm font-bold">{emptyTitle}</p>
         <p className="mt-1 max-w-xs text-xs text-muted">{emptyText}</p>
       </div>

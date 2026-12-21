@@ -8,9 +8,9 @@ export default {
     extend: {
       colors: {
         navy: { DEFAULT: '#101828', 800: '#1D2939', 700: '#344054' },
-        brand: { DEFAULT: '#10B981', dark: '#059669', soft: token('brand-soft') },
-        income: '#10B981',
-        expense: '#EF4444',
+        brand: { DEFAULT: '#10B981', dark: '#059669', light: '#34D399', soft: token('brand-soft'), fg: token('brand-fg') },
+        income: { DEFAULT: '#10B981', fg: token('income-fg') },
+        expense: { DEFAULT: '#EF4444', fg: token('expense-fg') },
         canvas: token('canvas'),
         surface: token('surface'),
         raised: token('raised'),

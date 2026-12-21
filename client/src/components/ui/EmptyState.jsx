@@ -5,7 +5,7 @@ export default function EmptyState({ icon: Icon, title, description, action }) {
   return (
     <Card className="flex flex-col items-center px-6 py-14 text-center">
       {Icon && (
-        <span className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand-dark dark:text-brand">
+        <span className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand-fg">
           <Icon size={22} aria-hidden="true" />
         </span>
       )}

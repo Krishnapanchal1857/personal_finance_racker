@@ -33,8 +33,8 @@ const validate = (f) => {
 };
 
 const TYPES = [
-  { value: 'expense', label: 'Expense', icon: ArrowDownRight, active: 'bg-expense text-white' },
-  { value: 'income', label: 'Income', icon: ArrowUpRight, active: 'bg-income text-white' },
+  { value: 'expense', label: 'Expense', icon: ArrowDownRight, active: 'bg-red-600 text-white' },
+  { value: 'income', label: 'Income', icon: ArrowUpRight, active: 'bg-emerald-700 text-white' },
 ];
 
 export default function TransactionForm({ transaction, submitLabel, onSubmit, onCancel }) {
@@ -87,7 +87,7 @@ export default function TransactionForm({ transaction, submitLabel, onSubmit, on
     <Card className="max-w-2xl p-5 sm:p-7">
       <form onSubmit={submit} noValidate className="space-y-5">
         {errors.form && (
-          <p role="alert" className="rounded-xl border border-expense/30 bg-expense/10 px-3.5 py-2.5 text-sm font-medium text-expense">{errors.form}</p>
+          <p role="alert" className="rounded-xl border border-expense/30 bg-expense/10 px-3.5 py-2.5 text-sm font-medium text-expense-fg">{errors.form}</p>
         )}
 
         <fieldset>

@@ -45,7 +45,7 @@ function BudgetForm({ budget, month, year, takenCategories, currency, onSubmit, 
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4">
-      {errors.form && <p role="alert" className="rounded-xl border border-expense/30 bg-expense/10 px-3.5 py-2.5 text-sm font-medium text-expense">{errors.form}</p>}
+      {errors.form && <p role="alert" className="rounded-xl border border-expense/30 bg-expense/10 px-3.5 py-2.5 text-sm font-medium text-expense-fg">{errors.form}</p>}
       <p className="text-sm text-muted">Monthly budget for <strong className="text-ink">{monthLabel}</strong>.</p>
       <SelectField label="Category" value={category} onChange={(e) => { setCategory(e.target.value); setErrors((p) => ({ ...p, category: '' })); }} error={errors.category}
         disabled={editing} placeholder={editing ? undefined : 'Select a category'} options={options}

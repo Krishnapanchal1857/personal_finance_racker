@@ -5,9 +5,9 @@ import { CATEGORY_COLORS } from '../../utils/categories';
 import { formatCurrency } from '../../utils/format';
 
 const STATUS = {
-  ok: { label: 'On track', bar: 'bg-brand', pill: 'bg-income/10 text-income', icon: CheckCircle2 },
-  warning: { label: 'Approaching limit', bar: 'bg-amber-500', pill: 'bg-amber-500/15 text-amber-600 dark:text-amber-400', icon: AlertTriangle },
-  exceeded: { label: 'Over budget', bar: 'bg-expense', pill: 'bg-expense/10 text-expense', icon: OctagonAlert },
+  ok: { label: 'On track', bar: 'bg-brand', pill: 'bg-income/10 text-income-fg', icon: CheckCircle2 },
+  warning: { label: 'Approaching limit', bar: 'bg-amber-500', pill: 'bg-amber-500/15 text-amber-800 dark:text-amber-400', icon: AlertTriangle },
+  exceeded: { label: 'Over budget', bar: 'bg-expense', pill: 'bg-expense/10 text-expense-fg', icon: OctagonAlert },
 };
 
 export default function BudgetCard({ budget: b, currency, onEdit, onDelete }) {
@@ -29,15 +29,15 @@ export default function BudgetCard({ budget: b, currency, onEdit, onDelete }) {
             </span>
           )}
           <div className="min-w-0">
-            <h3 className="truncate font-bold">{overall ? 'Overall monthly budget' : `${b.category} budget`}</h3>
+            <h2 className="truncate font-bold">{overall ? 'Overall monthly budget' : `${b.category} budget`}</h2>
             <span className={`mt-0.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${s.pill}`}>
               <StatusIcon size={12} aria-hidden="true" /> {s.label}
             </span>
           </div>
         </div>
         <div className="flex shrink-0 gap-1">
-          <button type="button" onClick={() => onEdit(b)} aria-label={`Edit ${b.category} budget`} className="grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-raised hover:text-ink"><Pencil size={16} /></button>
-          <button type="button" onClick={() => onDelete(b)} aria-label={`Delete ${b.category} budget`} className="grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-expense/10 hover:text-expense"><Trash2 size={16} /></button>
+          <button type="button" onClick={() => onEdit(b)} aria-label={`Edit ${b.category} budget`} className="grid h-10 w-10 place-items-center rounded-lg md:h-9 md:w-9 text-muted hover:bg-raised hover:text-ink"><Pencil size={16} /></button>
+          <button type="button" onClick={() => onDelete(b)} aria-label={`Delete ${b.category} budget`} className="grid h-10 w-10 place-items-center rounded-lg md:h-9 md:w-9 text-muted hover:bg-expense/10 hover:text-expense-fg"><Trash2 size={16} /></button>
         </div>
       </div>
 
@@ -52,13 +52,13 @@ export default function BudgetCard({ budget: b, currency, onEdit, onDelete }) {
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
         <span className="font-semibold">{b.percentage}% used</span>
-        <span className={b.remaining < 0 ? 'font-semibold text-expense' : 'text-muted'}>
+        <span className={b.remaining < 0 ? 'font-semibold text-expense-fg' : 'text-muted'}>
           {b.remaining < 0 ? `${fmt(-b.remaining)} over budget` : `${fmt(b.remaining)} remaining`}
         </span>
       </div>
 
       {b.status !== 'ok' && (
-        <p role="status" className={`mt-3 flex items-start gap-2 rounded-xl px-3 py-2 text-xs font-medium ${b.status === 'exceeded' ? 'bg-expense/10 text-expense' : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'}`}>
+        <p role="status" className={`mt-3 flex items-start gap-2 rounded-xl px-3 py-2 text-xs font-medium ${b.status === 'exceeded' ? 'bg-expense/10 text-expense-fg' : 'bg-amber-500/15 text-amber-800 dark:text-amber-300'}`}>
           <StatusIcon size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
           {b.status === 'exceeded' ? `You've spent ${fmt(-b.remaining)} more than planned this month.` : 'You are close to your limit. Consider slowing down spending in this category.'}
         </p>

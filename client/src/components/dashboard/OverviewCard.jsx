@@ -31,9 +31,9 @@ export default function OverviewCard({ summary, currency }) {
       </div>
 
       <div className="mt-5 grid gap-3 sm:grid-cols-3 sm:gap-4">
-        <Figure label="Monthly income" value={fmt(m.income)} tone="text-income" />
-        <Figure label="Monthly expenses" value={fmt(m.expense)} tone="text-expense" />
-        <Figure label="Net balance" value={`${net < 0 ? '−' : ''}${fmt(Math.abs(net))}`} tone={net < 0 ? 'text-expense' : 'text-ink'} />
+        <Figure label="Monthly income" value={fmt(m.income)} tone="text-income-fg" />
+        <Figure label="Monthly expenses" value={fmt(m.expense)} tone="text-expense-fg" />
+        <Figure label="Net balance" value={`${net < 0 ? '−' : ''}${fmt(Math.abs(net))}`} tone={net < 0 ? 'text-expense-fg' : 'text-ink'} />
       </div>
 
       <div className="mt-6" role="img" aria-label={`Income ${fmt(m.income)} versus expenses ${fmt(m.expense)} this month`}>
@@ -58,7 +58,7 @@ export default function OverviewCard({ summary, currency }) {
               <p>No spending recorded last month to compare with.</p>
             ) : (
               <p className="flex items-center gap-2">
-                {spendingDown ? <TrendingDown size={16} className="text-income" aria-hidden="true" /> : <TrendingUp size={16} className={changes.expense === 0 ? 'text-muted' : 'text-expense'} aria-hidden="true" />}
+                {spendingDown ? <TrendingDown size={16} className="text-income-fg" aria-hidden="true" /> : <TrendingUp size={16} className={changes.expense === 0 ? 'text-muted' : 'text-expense-fg'} aria-hidden="true" />}
                 {changes.expense === 0
                   ? 'Spending is the same as last month.'
                   : `Spending is ${spendingDown ? 'down' : 'up'} ${Math.abs(changes.expense)}% vs ${monthLabel(summary.previousMonth)} (${fmt(last.expense)}).`}

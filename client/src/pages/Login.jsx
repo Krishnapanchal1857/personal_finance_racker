@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import usePageTitle from '../hooks/usePageTitle';
 import toast from 'react-hot-toast';
 import AuthShell, { AuthLink } from '../components/auth/AuthShell';
 import Field from '../components/ui/Field';
@@ -9,6 +10,7 @@ import { getErrorMessage } from '../services/api';
 import { collectErrors, validateEmail } from '../utils/validators';
 
 export default function Login() {
+  usePageTitle('Sign in');
   const { login } = useAuth();
   const [form, setForm] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
@@ -45,7 +47,7 @@ export default function Login() {
     >
       <form onSubmit={onSubmit} noValidate className="space-y-4">
         {errors.form && (
-          <p role="alert" className="rounded-xl border border-expense/30 bg-expense/10 px-3.5 py-2.5 text-sm font-medium text-expense">
+          <p role="alert" className="rounded-xl border border-expense/30 bg-expense/10 px-3.5 py-2.5 text-sm font-medium text-expense-fg">
             {errors.form}
           </p>
         )}

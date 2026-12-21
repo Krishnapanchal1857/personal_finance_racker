@@ -2,10 +2,10 @@ import { forwardRef } from 'react';
 import PropTypes from 'prop-types';
 
 const VARIANTS = {
-  primary: 'bg-brand text-white hover:bg-brand-dark',
+  primary: 'bg-brand text-navy hover:bg-brand-light',
   secondary: 'border border-line bg-surface text-ink hover:bg-raised',
   ghost: 'text-muted hover:bg-raised hover:text-ink',
-  danger: 'bg-expense text-white hover:bg-red-600',
+  danger: 'bg-red-600 text-white hover:bg-red-700',
 };
 
 const Button = forwardRef(function Button({ variant = 'primary', className = '', type = 'button', ...rest }, ref) {

@@ -15,7 +15,7 @@ export function TransactionRow({ transaction: t, currency, onDelete, showActions
         <p className="truncate text-sm font-semibold">{t.title}</p>
         {t.description && <p className="truncate text-xs text-muted">{t.description}</p>}
       </div>
-      <p className={`order-2 text-right text-sm font-bold md:order-5 ${isIncome ? 'text-income' : 'text-expense'}`}>
+      <p className={`order-2 text-right text-sm font-bold md:order-5 ${isIncome ? 'text-income-fg' : 'text-expense-fg'}`}>
         {isIncome ? '+' : '−'}{formatCurrency(t.amount, currency)}
       </p>
       <div className="order-3 col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted md:contents">
@@ -24,17 +24,17 @@ export function TransactionRow({ transaction: t, currency, onDelete, showActions
           {t.category}
         </span>
         <time dateTime={t.date.slice(0, 10)} className="md:order-3 md:text-sm">{formatDate(t.date)}</time>
-        <span className={`inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 font-semibold md:order-4 ${isIncome ? 'bg-income/10 text-income' : 'bg-expense/10 text-expense'}`}>
+        <span className={`inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 font-semibold md:order-4 ${isIncome ? 'bg-income/10 text-income-fg' : 'bg-expense/10 text-expense-fg'}`}>
           <TypeIcon size={12} aria-hidden="true" />
           {isIncome ? 'Income' : 'Expense'}
         </span>
       </div>
       {showActions && (
         <div className="order-4 col-span-2 flex justify-end gap-1 md:order-6 md:col-span-1">
-          <Link to={`/transactions/${t._id}/edit`} aria-label={`Edit ${t.title}`} className="grid h-9 w-9 place-items-center rounded-lg text-muted transition-colors hover:bg-raised hover:text-ink">
+          <Link to={`/transactions/${t._id}/edit`} aria-label={`Edit ${t.title}`} className="grid h-10 w-10 place-items-center rounded-lg md:h-9 md:w-9 text-muted transition-colors hover:bg-raised hover:text-ink">
             <Pencil size={16} />
           </Link>
-          <button type="button" onClick={() => onDelete(t)} aria-label={`Delete ${t.title}`} className="grid h-9 w-9 place-items-center rounded-lg text-muted transition-colors hover:bg-expense/10 hover:text-expense">
+          <button type="button" onClick={() => onDelete(t)} aria-label={`Delete ${t.title}`} className="grid h-10 w-10 place-items-center rounded-lg md:h-9 md:w-9 text-muted transition-colors hover:bg-expense/10 hover:text-expense-fg">
             <Trash2 size={16} />
           </button>
         </div>

@@ -10,7 +10,7 @@ export default function ChangeBadge({ value, goodWhenDown = false, label }) {
   const up = value > 0;
   const good = flat ? null : goodWhenDown ? !up : up;
   const Icon = flat ? Minus : up ? ArrowUpRight : ArrowDownRight;
-  const tone = flat ? 'bg-raised text-muted' : good ? 'bg-income/10 text-income' : 'bg-expense/10 text-expense';
+  const tone = flat ? 'bg-raised text-muted' : good ? 'bg-income/10 text-income-fg' : 'bg-expense/10 text-expense-fg';
   const formatted = `${new Intl.NumberFormat('en-IN', { maximumFractionDigits: 1 }).format(Math.abs(value))}%`;
   return (
     <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">

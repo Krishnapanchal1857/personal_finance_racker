@@ -99,7 +99,7 @@ export default function Budgets() {
       {budgets.length > 0 && status !== 'error' && (
         <div className={`transition-opacity ${refreshing ? 'opacity-60' : ''}`} aria-busy={refreshing}>
           {exceeded.length > 0 && (
-            <p role="alert" className="mb-4 flex items-center gap-2 rounded-xl border border-expense/30 bg-expense/10 px-4 py-3 text-sm font-semibold text-expense">
+            <p role="alert" className="mb-4 flex items-center gap-2 rounded-xl border border-expense/30 bg-expense/10 px-4 py-3 text-sm font-semibold text-expense-fg">
               <OctagonAlert size={18} aria-hidden="true" />
               {exceeded.length === 1 ? '1 budget is' : `${exceeded.length} budgets are`} over the limit for {monthLabel}: {exceeded.map((b) => b.category).join(', ')}.
             </p>

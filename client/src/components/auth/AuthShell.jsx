@@ -20,10 +20,10 @@ export default function AuthShell({ title, subtitle, footer, children }) {
       </aside>
 
       <div className="flex flex-col">
-        <div className="flex items-center justify-between px-5 py-4 lg:justify-end">
+        <header className="flex items-center justify-between px-5 py-4 lg:justify-end">
           <div className="lg:hidden"><Brand /></div>
           <ThemeToggle />
-        </div>
+        </header>
         <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-5 pb-12">
           <h1 className="text-2xl font-extrabold tracking-tight">{title}</h1>
           <p className="mt-1.5 text-sm text-muted">{subtitle}</p>
@@ -43,7 +43,7 @@ AuthShell.propTypes = {
 };
 
 export const AuthLink = ({ to, children }) => (
-  <Link to={to} className="font-semibold text-brand-dark hover:underline dark:text-brand">
+  <Link to={to} className="font-semibold text-brand-fg hover:underline">
     {children}
   </Link>
 );
