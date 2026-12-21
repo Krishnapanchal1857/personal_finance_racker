@@ -89,7 +89,7 @@ export default function Dashboard() {
     const { totals, changes, thisMonth, savingsRate } = summary;
     body = (
       <div className={`space-y-5 transition-opacity ${stale ? 'opacity-60' : ''}`} aria-busy={stale}>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard title="Total balance" value={fmt(totals.balance)} icon={Wallet} tone="navy">
             <ChangeBadge value={changes.balance} label="vs end of last month" />
           </StatCard>

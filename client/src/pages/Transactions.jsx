@@ -111,8 +111,8 @@ export default function Transactions() {
       />
 
       <Card className="mb-5 p-4">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-6">
-          <Field label="Search" type="search" value={filters.search} onChange={update('search')} placeholder="Search by title" className="col-span-2" maxLength={100} />
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-6">
+          <Field label="Search" type="search" value={filters.search} onChange={update('search')} placeholder="Search by title" className="col-span-2 md:col-span-4 xl:col-span-2" maxLength={100} />
           <SelectField label="Type" value={filters.type} onChange={update('type')} placeholder="All types" options={[{ value: 'income', label: 'Income' }, { value: 'expense', label: 'Expense' }]} />
           <SelectField label="Category" value={filters.category} onChange={update('category')} placeholder="All categories" options={categoryOptions(filters.type)} />
           <Field label="From" type="date" value={filters.from} onChange={update('from')} error={rangeInvalid ? '"From" is after "to".' : undefined} />

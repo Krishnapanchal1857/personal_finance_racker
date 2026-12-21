@@ -56,7 +56,7 @@ export default function Analytics() {
   return (
     <>
       <PageHeader title="Analytics" subtitle="See where your money goes over time." />
-      <div className="grid gap-5 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
         <ChartCard
           className="xl:col-span-2"
           title="Spending by category"

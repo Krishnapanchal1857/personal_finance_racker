@@ -38,11 +38,14 @@ export default function MonthlyTrendsChart({ months, currency, isDark }) {
           </BarChart>
         </ResponsiveContainer>
       </div>
-      <table className="sr-only">
+      {/* Wrapped in a clipped div: a bare sr-only <table> ignores its 1px box and widens the page on small screens. */}
+      <div className="sr-only">
+      <table>
         <caption>Income and expenses by month</caption>
         <thead><tr><th>Month</th><th>Income</th><th>Expenses</th></tr></thead>
         <tbody>{months.map((m) => <tr key={m.month}><td>{monthFull(m.month)}</td><td>{fmt(m.income)}</td><td>{fmt(m.expense)}</td></tr>)}</tbody>
       </table>
+      </div>
     </div>
   );
 }

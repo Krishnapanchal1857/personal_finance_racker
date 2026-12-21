@@ -84,7 +84,7 @@ export default function Budgets() {
       </div>
 
       {status === 'loading' && !refreshing && (
-        <div className="grid gap-4 lg:grid-cols-2" aria-busy="true" aria-label="Loading budgets">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2" aria-busy="true" aria-label="Loading budgets">
           {[0, 1, 2].map((i) => <Card key={i} className={`space-y-4 p-5 ${i === 0 ? 'lg:col-span-2' : ''}`}><Skeleton className="h-9 w-1/2" /><Skeleton className="h-8 w-1/3" /><Skeleton className="h-3" /></Card>)}
         </div>
       )}
@@ -104,7 +104,7 @@ export default function Budgets() {
               {exceeded.length === 1 ? '1 budget is' : `${exceeded.length} budgets are`} over the limit for {monthLabel}: {exceeded.map((b) => b.category).join(', ')}.
             </p>
           )}
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {budgets.map((b) => (
               <BudgetCard key={b._id} budget={b} currency={user.currency} onEdit={(budget) => setDialog({ open: true, budget })} onDelete={setToDelete} />
             ))}

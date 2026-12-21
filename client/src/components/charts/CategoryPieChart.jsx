@@ -28,7 +28,7 @@ export default function CategoryPieChart({ categories, total, currency, isDark }
   const fmt = (v) => formatCurrency(v, currency);
 
   return (
-    <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className="relative h-72">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>

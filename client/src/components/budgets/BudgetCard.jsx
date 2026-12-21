@@ -18,7 +18,7 @@ export default function BudgetCard({ budget: b, currency, onEdit, onDelete }) {
   const width = Math.min(b.percentage, 100);
 
   return (
-    <Card className={`p-5 ${overall ? 'lg:col-span-2' : ''}`}>
+    <Card className={`min-w-0 p-5 ${overall ? 'lg:col-span-2' : ''}`}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
           {overall ? (
@@ -41,8 +41,8 @@ export default function BudgetCard({ budget: b, currency, onEdit, onDelete }) {
         </div>
       </div>
 
-      <div className="mt-5 flex items-baseline justify-between gap-3">
-        <p className="text-2xl font-extrabold tracking-tight">{fmt(b.spent)}</p>
+      <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-3">
+        <p className="min-w-0 break-words text-2xl font-extrabold tracking-tight">{fmt(b.spent)}</p>
         <p className="text-sm text-muted">of {fmt(b.amount)}</p>
       </div>
 
