@@ -26,5 +26,8 @@
     "eslint": "^9.39.5",
     "globals": "^17.15.0",
     "supertest": "^7.3.2"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
