@@ -2,7 +2,7 @@
   "name": "personal-finance-tracker",
   "private": true,
   "version": "1.0.0",
-  "description": "Ledgerly – full-stack personal finance tracker (React, Express, MongoDB)",
+  "description": "Ledgerly \u2013 full-stack personal finance tracker (React, Express, MongoDB)",
   "scripts": {
     "install:all": "npm --prefix server ci && npm --prefix client ci",
     "dev:server": "npm --prefix server run dev",
@@ -11,5 +11,7 @@
     "test": "npm --prefix server test && npm --prefix client test",
     "build": "npm --prefix client run build"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=22"
+  }
 }

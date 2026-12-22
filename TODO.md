@@ -68,7 +68,14 @@ Legend: [x] done · [ ] pending. Every item is lint-clean, runnable and committe
 - [x] Client unit tests (Vitest): money parsing/formatting, validators, ErrorBoundary (29 tests)
 - [x] Browser runs: error handling 17 steps (offline, expired session, render crash); all earlier suites re-run and passing
 
-## Phase 8 – Testing, security review, deployment, README screenshots
+## Phase 8 – Testing, security review and deployment
+- [x] Security review with fixes: token subject validation, CORS origin normalisation and clean refusal, production boot checks, global API limiter, `no-store`, graceful shutdown (see SECURITY.md)
+- [x] 52 new server tests: authorization sweep, token forgery, NoSQL injection, mass assignment, prototype pollution, CORS, rate limits, production error behaviour (103 server tests)
+- [x] Strict build-time CSP verified in a browser; `vercel.json` with SPA rewrite and security headers; Analytics code-split (main bundle ~900 kB -> 409 kB)
+- [x] GitHub Actions CI (lint, tests with a MongoDB service, build, dependency audit), reproduced locally on a clean `git archive` checkout
+- [x] Deployment config: `render.yaml`, `server/railway.json`, `client/vercel.json`; step-by-step guide and troubleshooting in README
+- [x] Demo seed script, README screenshots, `e2e/` Playwright suites in the repo, SECURITY.md
+- [ ] **Needs you:** create the Atlas/Render/Vercel accounts and deploy (I cannot do this from here), then add the live URL to the README
 
 ## Known notes
 - Primary buttons use navy text on emerald: white on #10B981 is only 2.5:1 contrast (fails WCAG AA). Text colours for income/expense/links use darker `-fg` tokens; chart colours keep the brand palette.

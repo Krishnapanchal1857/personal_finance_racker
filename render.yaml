@@ -1,0 +1,24 @@
+# Render Blueprint: New + > Blueprint > pick this repo. Deploys the API only; the frontend goes on Vercel.
+services:
+  - type: web
+    name: ledgerly-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: JWT_SECRET
+        generateValue: true # Render generates a strong random value
+      - key: MONGODB_URI
+        sync: false # you paste your MongoDB Atlas connection string in the dashboard
+      - key: CLIENT_URL
+        sync: false # your Vercel URL, e.g. https://ledgerly.vercel.app (no path)
