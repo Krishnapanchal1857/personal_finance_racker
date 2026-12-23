@@ -16,7 +16,7 @@ JS="""() => {
   return bad.slice(0,5);
 }"""
 with sync_playwright() as p:
-    b=p.chromium.launch(); c0=b.new_context(); pg=c0.new_page()
+    b=p.chromium.launch(); c0=b.new_context(bypass_csp=True, ); pg=c0.new_page()
     pg.goto(BASE+'/register'); pg.fill('input[autocomplete=name]','A Very Long Name For Sweep Testing Purposes Only'); pg.fill('input[type=email]',email); pg.fill('input[autocomplete=new-password]','Passw0rdOK'); pg.click('button[type=submit]'); pg.wait_for_selector('text=at a glance')
     token=pg.evaluate("localStorage.getItem('auth_token')")
     def api(method, path, body=None):
@@ -27,7 +27,7 @@ with sync_playwright() as p:
     for cat,amt in [('Overall',30000000),('Food',100000),('Rent',1000000),('Entertainment',50000)]: api('POST','/budgets',{'category':cat,'amount':amt,'month':m,'year':y})
     problems=0
     for name,(w,h) in VIEWPORTS.items():
-        ctx=b.new_context(viewport={'width':w,'height':h}); ctx.add_init_script(f"localStorage.setItem('auth_token','{token}')"); page=ctx.new_page()
+        ctx=b.new_context(bypass_csp=True, viewport={'width':w,'height':h}); ctx.add_init_script(f"localStorage.setItem('auth_token','{token}')"); page=ctx.new_page()
         for r in ROUTES:
             page.goto(BASE+r); page.wait_for_selector('main h1, main h2'); page.wait_for_timeout(1300)
             bad=page.evaluate(JS)

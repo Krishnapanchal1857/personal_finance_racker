@@ -6,7 +6,7 @@ def ok(label, cond):
     res.append(bool(cond)); print(('PASS ' if cond else 'FAIL ')+label)
 BASE='http://localhost:4173'
 with sync_playwright() as p:
-    b=p.chromium.launch(); ctx=b.new_context(viewport={'width':1280,'height':900}); pg=ctx.new_page()
+    b=p.chromium.launch(); ctx=b.new_context(bypass_csp=True, viewport={'width':1280,'height':900}); pg=ctx.new_page()
     errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE+'/register'); pg.fill('input[autocomplete=name]','Err User'); pg.fill('input[type=email]',email); pg.fill('input[autocomplete=new-password]','Passw0rdOK'); pg.click('button[type=submit]'); pg.wait_for_selector('text=at a glance')
     ok('page title set per route', pg.title()=='Dashboard · Ledgerly')

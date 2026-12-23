@@ -31,5 +31,7 @@ cd client && VITE_API_URL=http://localhost:5056/api npm run build && npx vite pr
 python e2e/budgets.py
 ```
 
+Scripts other than `csp.py` open their browser contexts with `bypass_csp=True`: Playwright's `wait_for_function` evaluates strings inside the page, which the app's strict CSP (correctly) forbids. `csp.py` runs without the bypass and is what proves the app itself works under the policy.
+
 The ports are fixed in the scripts (API `5056`, client `4173`). Auth endpoints are rate limited to 20 attempts per 15 minutes
 per IP, so after several scripts in a row restart the API (the counter is in memory) or start it with `AUTH_RATE_LIMIT=1000`.

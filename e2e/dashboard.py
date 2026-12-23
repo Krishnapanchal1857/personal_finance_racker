@@ -11,7 +11,7 @@ def api(pg, method, path, body=None):
     return pg.evaluate("""async ([m,p,b]) => { const r = await fetch('http://localhost:5056/api'+p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+localStorage.getItem('auth_token')},body:b?JSON.stringify(b):undefined}); return {status:r.status, body: await r.json()}; }""",[method,path,body])
 def txt(pg): return pg.inner_text('main')
 with sync_playwright() as p:
-    b=p.chromium.launch(); ctx=b.new_context(viewport={'width':1280,'height':900}); pg=ctx.new_page()
+    b=p.chromium.launch(); ctx=b.new_context(bypass_csp=True, viewport={'width':1280,'height':900}); pg=ctx.new_page()
     errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE+'/register'); pg.fill('input[autocomplete=name]','Dash Board'); pg.fill('input[type=email]',email)
     pg.fill('input[autocomplete=new-password]','Passw0rdOK'); pg.click('button[type=submit]'); pg.wait_for_selector('h1:has-text("Dash")')
@@ -48,10 +48,10 @@ with sync_playwright() as p:
     pg.wait_for_selector('text=Financial overview'); ok('currency preference applied ($)', '$59,000.00' in txt(pg) or '$' in txt(pg))
     # dark + mobile
     pg.click('button[aria-label="Switch to dark mode"]'); pg.wait_for_timeout(300); pg.screenshot(path='/tmp/dash-dark.png')
-    m=b.new_context(viewport={'width':390,'height':844}); mp=m.new_page()
+    m=b.new_context(bypass_csp=True, viewport={'width':390,'height':844}); mp=m.new_page()
     mp.goto(BASE+'/login'); mp.fill('input[type=email]',email); mp.fill('input[type=password]','Passw0rdOK'); mp.click('button[type=submit]'); mp.wait_for_selector('text=Financial overview')
     ok('mobile: no horizontal overflow', mp.evaluate("document.documentElement.scrollWidth <= window.innerWidth")); mp.screenshot(path='/tmp/dash-mobile.png', full_page=True)
     # isolation: another user's dashboard is independent
-    o=b.new_context(); op=o.new_page(); op.goto(BASE+'/register'); op.fill('input[autocomplete=name]','Other Person'); op.fill('input[type=email]',f"dash{ts}b@example.com")
+    o=b.new_context(bypass_csp=True, ); op=o.new_page(); op.goto(BASE+'/register'); op.fill('input[autocomplete=name]','Other Person'); op.fill('input[type=email]',f"dash{ts}b@example.com")
     op.fill('input[autocomplete=new-password]','Passw0rdOK'); op.click('button[type=submit]'); op.wait_for_selector('text=No transactions yet'); ok('other user sees none of this data', '₹0.00' in op.inner_text('main'))
     print('page errors:', errs); print(f'{sum(res)}/{len(res)} passed'); b.close()

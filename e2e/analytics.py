@@ -13,7 +13,7 @@ def month_day(offset, day):
 def api(pg, method, path, body=None):
     return pg.evaluate("""async ([m,p,b]) => { const r = await fetch('http://localhost:5056/api'+p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+localStorage.getItem('auth_token')},body:b?JSON.stringify(b):undefined}); return {status:r.status, body: await r.json()}; }""",[method,path,body])
 with sync_playwright() as p:
-    b=p.chromium.launch(); ctx=b.new_context(viewport={'width':1280,'height':1000}); pg=ctx.new_page()
+    b=p.chromium.launch(); ctx=b.new_context(bypass_csp=True, viewport={'width':1280,'height':1000}); pg=ctx.new_page()
     errs=[]; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type in ('error','warning') and 'ERR_NAME_NOT_RESOLVED' not in m.text else None)
     pg.goto(BASE+'/register'); pg.fill('input[autocomplete=name]','Chart User'); pg.fill('input[type=email]',email)
     pg.fill('input[autocomplete=new-password]','Passw0rdOK'); pg.click('button[type=submit]'); pg.wait_for_selector('text=at a glance')
@@ -77,11 +77,11 @@ with sync_playwright() as p:
     pg.click('button[aria-label="Switch to dark mode"]'); pg.wait_for_timeout(800); pg.screenshot(path='/tmp/analytics-dark.png', full_page=True)
     pg.wait_for_selector('.recharts-cartesian-axis-tick-value'); axis=pg.eval_on_selector('.recharts-cartesian-axis-tick-value','e=>getComputedStyle(e).fill'); ok('dark: axis text is light', axis!='rgb(100, 116, 139)')
     # mobile
-    m=b.new_context(viewport={'width':390,'height':844}); mp=m.new_page()
+    m=b.new_context(bypass_csp=True, viewport={'width':390,'height':844}); mp=m.new_page()
     mp.goto(BASE+'/login'); mp.fill('input[type=email]',email); mp.fill('input[type=password]','Passw0rdOK'); mp.click('button[type=submit]'); mp.wait_for_selector('text=at a glance')
     mp.goto(BASE+'/analytics'); mp.wait_for_selector('.recharts-pie-sector'); mp.wait_for_timeout(1200)
     ok('mobile: no horizontal overflow', mp.evaluate("document.documentElement.scrollWidth <= window.innerWidth")); mp.screenshot(path='/tmp/analytics-mobile.png', full_page=True)
     # isolation
-    o=b.new_context(); op=o.new_page(); op.goto(BASE+'/register'); op.fill('input[autocomplete=name]','Other Chart'); op.fill('input[type=email]',f"chart{ts}b@example.com")
+    o=b.new_context(bypass_csp=True, ); op=o.new_page(); op.goto(BASE+'/register'); op.fill('input[autocomplete=name]','Other Chart'); op.fill('input[type=email]',f"chart{ts}b@example.com")
     op.fill('input[autocomplete=new-password]','Passw0rdOK'); op.click('button[type=submit]'); op.wait_for_selector('text=at a glance'); op.click('aside >> text=Analytics'); op.wait_for_selector('text=No expenses in this period'); ok("another user's charts are empty", True)
     print('console/page errors:', errs); print(f'{sum(res)}/{len(res)} passed'); b.close()

@@ -16,7 +16,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(); results=collections.defaultdict(list)
     for theme in ['light','dark']:
         for vp,(w,h) in {'desktop':(1280,900),'mobile':(390,844)}.items():
-            ctx=b.new_context(viewport={'width':w,'height':h}); pg=ctx.new_page()
+            ctx=b.new_context(bypass_csp=True, viewport={'width':w,'height':h}); pg=ctx.new_page()
             pg.goto(BASE+'/login'); pg.evaluate(f"localStorage.setItem('theme','{theme}')"); pg.reload(); pg.wait_for_selector('h1')
             audit(pg, f'{theme}/{vp}/login', results)
             pg.goto(BASE+'/register'); pg.wait_for_selector('h1'); audit(pg, f'{theme}/{vp}/register', results)

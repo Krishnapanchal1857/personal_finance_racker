@@ -11,7 +11,7 @@ def register(pg, name, em):
 def api(pg, method, path, body=None):
     return pg.evaluate("""async ([m,p,b]) => { const r = await fetch('http://localhost:5056/api'+p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+localStorage.getItem('auth_token')},body:b?JSON.stringify(b):undefined}); return {status:r.status, body: await r.json()}; }""",[method,path,body])
 with sync_playwright() as p:
-    b=p.chromium.launch(); ctx=b.new_context(viewport={'width':1280,'height':900}); pg=ctx.new_page()
+    b=p.chromium.launch(); ctx=b.new_context(bypass_csp=True, viewport={'width':1280,'height':900}); pg=ctx.new_page()
     errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
     register(pg,'Tx User',email)
     pg.click('aside >> text=Transactions'); pg.wait_for_selector('text=No transactions yet'); ok('empty state for new user', True)
@@ -63,13 +63,13 @@ with sync_playwright() as p:
     pg.screenshot(path='/tmp/tx-desktop.png')
     # isolation via UI
     tid=api(pg,'GET','/transactions?limit=1')['body']['items'][0]['_id']
-    m=b.new_context(viewport={'width':390,'height':844}); mp=m.new_page(); register(mp,'Other User',email2)
+    m=b.new_context(bypass_csp=True, viewport={'width':390,'height':844}); mp=m.new_page(); register(mp,'Other User',email2)
     mp.goto(f'{BASE}/transactions/{tid}/edit'); mp.wait_for_selector('text=Transaction not found'); ok("other user can't open someone else's transaction", True)
     r=api(mp,'DELETE',f'/transactions/{tid}'); ok('other user cannot delete via API (404)', r['status']==404)
     ok('other user list is empty', api(mp,'GET','/transactions')['body']['pagination']['total']==0)
     r2=api(pg,'GET',f'/transactions/{tid}'); ok('owner still has it', r2['status']==200)
     # mobile view of owner's list
-    ctx_m=b.new_context(viewport={'width':390,'height':844}); op=ctx_m.new_page()
+    ctx_m=b.new_context(bypass_csp=True, viewport={'width':390,'height':844}); op=ctx_m.new_page()
     op.goto(BASE+'/login'); op.fill('input[type=email]',email); op.fill('input[type=password]','Passw0rdOK'); op.click('button[type=submit]'); op.wait_for_selector('text=at a glance')
     op.goto(BASE+'/transactions'); op.wait_for_selector('li'); op.screenshot(path='/tmp/tx-mobile.png')
     ok('mobile: no horizontal overflow', op.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))

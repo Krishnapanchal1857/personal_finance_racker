@@ -14,7 +14,7 @@ def add_tx(pg, title, amount, cat='Food'):
     pg.wait_for_selector('text=Transaction added.')
 def card(pg, name): return pg.locator('h2', has_text=name).locator('xpath=ancestor::section[1]')
 with sync_playwright() as p:
-    b=p.chromium.launch(); ctx=b.new_context(viewport={'width':1280,'height':1000}); pg=ctx.new_page()
+    b=p.chromium.launch(); ctx=b.new_context(bypass_csp=True, viewport={'width':1280,'height':1000}); pg=ctx.new_page()
     errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE+'/register'); pg.fill('input[autocomplete=name]','Budget User'); pg.fill('input[type=email]',email)
     pg.fill('input[autocomplete=new-password]','Passw0rdOK'); pg.click('button[type=submit]'); pg.wait_for_selector('text=at a glance')
@@ -70,10 +70,10 @@ with sync_playwright() as p:
     r=api(pg,'POST','/budgets',{'category':'Overall','amount':100,'month':int(first[5:7]),'year':int(first[:4])}); ok('duplicate budget rejected (409)', r['status']==409)
     # dark + mobile
     pg.click('button[aria-label="Switch to dark mode"]'); pg.wait_for_timeout(500); pg.screenshot(path='/tmp/budgets-dark.png', full_page=True)
-    m=b.new_context(viewport={'width':390,'height':844}); mp=m.new_page(); mp.goto(BASE+'/login'); mp.fill('input[type=email]',email); mp.fill('input[type=password]','Passw0rdOK'); mp.click('button[type=submit]'); mp.wait_for_selector('text=at a glance')
+    m=b.new_context(bypass_csp=True, viewport={'width':390,'height':844}); mp=m.new_page(); mp.goto(BASE+'/login'); mp.fill('input[type=email]',email); mp.fill('input[type=password]','Passw0rdOK'); mp.click('button[type=submit]'); mp.wait_for_selector('text=at a glance')
     mp.goto(BASE+'/budgets'); mp.wait_for_selector('main h2'); mp.click('button:has-text("Set budget")'); mp.wait_for_selector('[role=dialog]'); mp.screenshot(path='/tmp/budgets-mobile-dialog.png')
     ok('mobile: dialog fits viewport', mp.evaluate("document.documentElement.scrollWidth <= window.innerWidth")); mp.keyboard.press('Escape')
     mp.screenshot(path='/tmp/budgets-mobile.png', full_page=True); ok('mobile: no horizontal overflow', mp.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
-    o=b.new_context(); op=o.new_page(); op.goto(BASE+'/register'); op.fill('input[autocomplete=name]','Other B'); op.fill('input[type=email]',f"bud{ts}b@example.com"); op.fill('input[autocomplete=new-password]','Passw0rdOK'); op.click('button[type=submit]'); op.wait_for_selector('text=at a glance')
+    o=b.new_context(bypass_csp=True, ); op=o.new_page(); op.goto(BASE+'/register'); op.fill('input[autocomplete=name]','Other B'); op.fill('input[type=email]',f"bud{ts}b@example.com"); op.fill('input[autocomplete=new-password]','Passw0rdOK'); op.click('button[type=submit]'); op.wait_for_selector('text=at a glance')
     op.click('aside >> text=Budgets'); op.wait_for_selector('text=No budgets for'); ok("another user sees no budgets", True)
     print('page errors:', errs); print(f'{sum(res)}/{len(res)} passed'); b.close()
